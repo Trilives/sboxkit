@@ -14,8 +14,11 @@
     ],
     "final": "dns-direct"
   },
-  "outbounds": [{"type": "direct", "tag": "DIRECT"}],
+  "outbounds": [
+    {"type": "direct", "tag": "DIRECT", "domain_resolver": {"server": "dns-direct", "strategy": "prefer_ipv4"}}
+  ],
   "route": {
+    "default_domain_resolver": {"server": "dns-direct", "strategy": "prefer_ipv4"},
     "rule_set": [
       {"type": "local", "tag": "geosite-cn", "format": "binary", "path": "__GEOSITE__"},
       {"type": "local", "tag": "geoip-cn", "format": "binary", "path": "__GEOIP__"}
