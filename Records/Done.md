@@ -1,5 +1,24 @@
 # 已完成
 
+## 2026-12-15：v0.4.2 稳定版
+
+- 经用户确认发布正式版。系统包与用户模式包随附的 sing-box 从 v1.14.4 升至
+  [v1.14.9](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9)。
+  [上游变更](https://github.com/SagerNet/sing-box/compare/v1.14.4...v1.14.9)涉及 TUN 收包与回程路由、
+  DNS 并发、FakeIP 和规则集更新。已有部署仍需在「工具 → 更新 → 内核」单独升级现用内核。
+- v1.14.9 校验旧 DNS 夹具时先报缺少解析器。对照 v0.3.1 的 `sections.go` 补回精简夹具漏掉的
+  DIRECT 和路由默认解析器，保留旧地址过滤规则与原断言。真实内核拒绝旧配置、切换失败保持原状、
+  重建后通过校验。未改生成器。用隔离的模拟服务状态在 tmux 复核 README 中的四个菜单画面，内容一致，沿用截图。
+- 指定主机上通过格式检查、全量测试、竞态检测、vet、20 组真实内核配置校验、安装脚本测试、
+  GoReleaser 配置检查与三架构快照构建。主机无法直连 GitHub API，下载的官方资产和 API 响应经 SSH
+  传入隔离目录。首次推送时全局 Git 钩子还自动在本机运行了一次 Go 测试。
+- [CI](https://github.com/Trilives/sboxkit/actions/runs/49548947275) 与
+  [发布工作流](https://github.com/Trilives/sboxkit/actions/runs/49548948261) 成功。稳定与预览渠道均指向
+  [v0.4.2](https://github.com/Trilives/sboxkit/releases/tag/v0.4.2)，说明与标签一致，仅有 main 分支，无预览标签或发行版。
+- 全部 11 项 GitHub 摘要与校验清单中的 10 项均通过。逐一解包 amd64、arm64、armv7 的 deb 与用户模式包，
+  六份内核与校验过 SHA-256 的上游对应二进制逐字节一致。amd64 在临时 HOME 用发布脚本离线回放安装，
+  版本、烟雾测试及使用发布内核与规则集的配置测试均通过。未启动服务或切换实机流量，ARM 仅查包。
+
 ## 2026-10-25：v0.4.1 稳定版
 
 - 非 root 的 sing-box 由 sboxkit 代为登记 TUN 系统 DNS（系统模式钩子 + 用户模式系统单元）、watchdog 核对
