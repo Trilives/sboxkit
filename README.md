@@ -10,6 +10,8 @@
   systemd 用户服务，数据留在解压目录，仅启用 TUN 时请求一次 sudo）。
 - **开箱即用**：两种安装包都内置 sing-box 内核与基础 geo 规则集
   （`geosite-cn.srs` + `geoip-cn.srs`），安装/解压后**离线即可启动**；可稍后在线更新到最新版本。
+  sboxkit v0.4.2 随包提供 [sing-box v1.14.9](https://github.com/SagerNet/sing-box/releases/tag/v1.14.9)。
+  已初始化的部署会保留现用内核，可在「工具 → 更新 → 内核」单独升级。
 - **单文件零依赖**：Go 编译的静态二进制，不需要 python3 / curl / 任何运行时；
   内置 Web 面板资源直接 go:embed 进二进制，也不需要联网下载。
 - **自更新**：「工具 → 更新」一键把 sboxkit 自身更新到最新发行版：下载内容与 GitHub API
@@ -124,7 +126,7 @@ sboxkit
 首次运行（或检测到服务尚未注册）会先询问界面语言，再询问是否现在进行初始化；
 主菜单默认英文启动，可在「Language / 语言」里切成中文（部分终端无法正常显示中文字符）。
 
-<img src="docs/Pictures/sboxkit.png" width="500" alt="界面预览">
+<img src="docs/Pictures/sboxkit.png" width="500" alt="主菜单、运行时管理与工具菜单，内核更新入口位于工具 → 更新">
 
 「配置变更」子菜单包含订阅管理（增/删/改名/切换/刷新，且切换/刷新会自动同步并重启服务）、
 部署设置（TUN / 面板 / 下载）与分流增强（AI / 流媒体 / 地区自动测速组）——两个定制层字段
